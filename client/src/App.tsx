@@ -1,41 +1,29 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-
-
-function Router() {
-  return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+import Home from "@/pages/Home";
+import Technology from "@/pages/Technology";
+import Industries from "@/pages/Industries";
+import Pricing from "@/pages/Pricing";
+import Calculator from "@/pages/Calculator";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import Quote from "@/pages/Quote";
+import UseCases from "@/pages/UseCases";
 
 function App() {
   return (
-    <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/technology" component={Technology} />
+      <Route path="/industries" component={Industries} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/calculator" component={Calculator} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/quote" component={Quote} />
+      <Route path="/use-cases" component={UseCases} />
+      {/* Fallback */}
+      <Route component={Home} />
+    </Switch>
   );
 }
 
